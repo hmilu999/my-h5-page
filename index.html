@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027科大少创班定向培养方案</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background: #0f4fa8;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      width: 100%;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(12,50,110,0.7), rgba(10,48,108,0.95)),
+        url('./poster.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .logo {
+      background: rgba(255,255,255,0.95);
+      color: #1657b8;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 28px;
+      font-size: 20px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .subtitle {
+      font-size: 20px;
+      opacity: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: linear-gradient(90deg,#ffcb66,#ff9d00);
+      color: #573300;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px 22px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .score-card {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .score-item {
+      text-align: center;
+    }
+
+    .score-item h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #d7e7ff;
+    }
+
+    .score-item p {
+      font-size: 54px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .score-item span {
+      font-size: 22px;
+    }
+
+    .section-title {
+      width: fit-content;
+      margin: 0 auto 28px;
+      padding: 12px 32px;
+      border-radius: 14px;
+      background: linear-gradient(90deg,#2c6ce5,#0f4aa4);
+      font-size: 32px;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      color: #1d2f52;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      line-height: 2;
+      font-size: 18px;
+    }
+
+    .card li {
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.96);
+      color: #1e3052;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    th {
+      background: linear-gradient(90deg,#2c6ce5,#1657b8);
+      color: white;
+      padding: 18px;
+      font-size: 18px;
+    }
+
+    td {
+      padding: 18px;
+      border: 1px solid #dce6ff;
+      line-height: 1.8;
+      font-size: 16px;
+      vertical-align: top;
+    }
+
+    .teacher-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 24px;
+    }
+
+    .teacher-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      color: #20345b;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .teacher-top {
+      background: linear-gradient(135deg,#2f6de7,#0e4aa5);
+      color: white;
+      padding: 24px;
+    }
+
+    .teacher-top h3 {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .teacher-content {
+      padding: 22px;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .notice {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+
+    .notice p {
+      line-height: 2;
+      font-size: 18px;
+    }
+
+    .qrcode {
+      width: 180px;
+      height: 180px;
+      background: white;
+      margin: 28px auto;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f4aa4;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      opacity: 0.9;
+      font-size: 16px;
+    }
+
+    .floating-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 30px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ffbd4a,#ff9200);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .score-card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      td, th {
+        font-size: 14px;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <section class="hero" id="top">
+      <div class="logo">理学优课</div>
+
+      <h1>
+        2027科大少创班<br />
+        定向培养方案
+      </h1>
+
+      <div class="subtitle">
+        入围 / 营一 / 营二 全流程体系定向培养
+      </div>
+
+      <div class="tag">
+        #2025/2026连续2年押中真题高达60分#
+      </div>
+
+      <div class="score-card">
+        <div class="score-item">
+          <h3>B档成绩</h3>
+          <p>32<span>人</span></p>
+        </div>
+
+        <div class="score-item">
+          <h3>A档成绩</h3>
+          <p>58<span>人</span></p>
+        </div>
+
+        <div class="score-item">
+          <h3>过线率</h3>
+          <p>75<span>%</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">招生对象与培养目标</div>
+
+      <div class="card">
+        <ul>
+          <li><strong>年龄年级：</strong>现初三（需评估）、重点高中重点班高一/高二有意报考2027年中国科学技术大学少年班、创新试点班的学生。</li>
+          <li><strong>创新试点班：</strong>2010年1月1日及以后出生。</li>
+          <li><strong>少年班：</strong>2011年1月1日及以后出生（可兼报创新班）。</li>
+          <li><strong>学习难度要求：</strong>最低要求已完成高中数学物理的学习；数竞生或物竞生最佳。</li>
+          <li><strong>目标：</strong>通过系统的备考课程与训练，目标冲A保B。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">整体定向培养方案</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>时间</th>
+              <th>培养目标</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>阶段一<br />系统建立少创班知识理论体系与完整框架</td>
+              <td>2026年7月 - 2027年1月</td>
+              <td>
+                【数物基础】全面夯实少创班知识点基础。<br />
+                【理论框架】构建各学科知识网络。<br />
+                【知识网络】逐步深入少创班考试体系。<br />
+                【难题策略】培养少创班逻辑思维能力。
+              </td>
+            </tr>
+
+            <tr>
+              <td>阶段二<br />训练强化巩固 入围营一全真模拟考</td>
+              <td>2027年 寒假-入围考前</td>
+              <td>
+                【强化课程】全面梳理知识体系。<br />
+                【考试能力】通过针对性强化提升。<br />
+                【全真模拟】接近真实考试难度训练。<br />
+                ——2026年冲A围真题，超高相似题目高达50分
+              </td>
+            </tr>
+
+            <tr>
+              <td>阶段三<br />营一冲刺模拟与针对性分析发展</td>
+              <td>2027年3月 营一考前</td>
+              <td>
+                【营一模拟】高频考点专项强化。<br />
+                【考情预测】根据历年题型方向进行分析。<br />
+                【实战冲刺】提升临场应变能力。<br />
+                ——2026年押中营一真题，超高相似度题目高达60分
+              </td>
+            </tr>
+
+            <tr>
+              <td>阶段四<br />营二提考与面试模拟冲刺</td>
+              <td>2027年4月 营二考前</td>
+              <td>
+                【视学视考】模拟真实考试流程。<br />
+                【面试技巧】全面提升表达与逻辑能力。<br />
+                【校方导向】关注最新政策与培养方向。<br />
+                ——2026年押中面试命题方向
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">课程内容模块设计</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>时间阶段</th>
+              <th>数学</th>
+              <th>物理</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>2026年8月暑假</td>
+              <td>代数变形、不等式、多项式、复数与导数、三角函数与概率</td>
+              <td>力学（运动学、牛顿定律、能量、动量等）</td>
+            </tr>
+
+            <tr>
+              <td>2026年秋季 - 2027年寒假</td>
+              <td>立体几何、解析几何、计数原理、初等数论</td>
+              <td>电磁学、热学、光学、近代物理</td>
+            </tr>
+
+            <tr>
+              <td>2027年春季</td>
+              <td>真题模拟训练</td>
+              <td>强化课程 + 模考押题</td>
+            </tr>
+
+            <tr>
+              <td>2027年营一营二考前</td>
+              <td colspan="2">营一营二专项题型训练 + 面试技巧模拟</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">2026暑假课程安排</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>科目</th>
+              <th>周期</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>数学</td>
+              <td>7月27日 - 8月25日，共15次正课</td>
+            </tr>
+
+            <tr>
+              <td>物理</td>
+              <td>7月27日 - 8月25日，共15次正课</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">授课老师简介</div>
+
+      <div class="teacher-grid">
+
+        <div class="teacher-card">
+          <div class="teacher-top">
+            <h3>数学 · 聂老师</h3>
+            <p>Math Teacher</p>
+          </div>
+          <div class="teacher-content">
+            ● 清北体系教学经验<br />
+            ● 长期负责拔尖创新培养<br />
+            ● 擅长少创班真题研究与训练
+          </div>
+        </div>
+
+        <div class="teacher-card">
+          <div class="teacher-top">
+            <h3>数学 · 陈老师</h3>
+            <p>Math Teacher</p>
+          </div>
+          <div class="teacher-content">
+            ● 少创班数学方向教师<br />
+            ● 擅长竞赛体系教学与冲刺训练<br />
+            ● 注重逻辑思维培养
+          </div>
+        </div>
+
+        <div class="teacher-card">
+          <div class="teacher-top">
+            <h3>物理 · 李老师</h3>
+            <p>Physics Teacher</p>
+          </div>
+          <div class="teacher-content">
+            ● 长期研究少创班物理命题方向<br />
+            ● 擅长构建物理模型与解题体系<br />
+            ● 注重物理思维提升
+          </div>
+        </div>
+
+        <div class="teacher-card">
+          <div class="teacher-top">
+            <h3>物理 · 曹老师</h3>
+            <p>Physics Teacher</p>
+          </div>
+          <div class="teacher-content">
+            ● 多年强基与少创培养经验<br />
+            ● 擅长高阶题型拆解与押题<br />
+            ● 注重实战应试能力培养
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">报名须知</div>
+
+      <div class="notice">
+        <p>
+          1. 课程线下线上同步，使用ClassIn授课，所有课程均可回放。<br />
+          2. 设计初步整体规划，会根据学生具体情况微调。<br />
+          3. 具体细节、费用优惠、培养规划等，可扫码咨询理学优课老师。
+        </p>
+
+        <div class="qrcode">
+          在此替换二维码
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 理学优课 · 2027科大少创班定向培养方案
+    </div>
+
+    <a href="#top" class="floating-btn">↑</a>
+
+  </div>
+
+</body>
+</html>
